@@ -2,7 +2,7 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 
 driver = webdriver.Chrome()
-try: # if the code fails, browser will close anyway
+try:  # if the code fails, browser will close anyway
 
     # open site
     driver.get("https://telranedu.pages.dev/login")
@@ -16,6 +16,12 @@ try: # if the code fails, browser will close anyway
     div_3 = driver.find_elements(By.XPATH, "//div")
     print(len(div_3))
     print(div_3[0])
+    # TAG_NAME / CSS_SELECTOR / XPATH - стратегии
+    # class -
+    # ID -
+    # Tag - button / input / ?
+    # Attribute -
+    # Name -
 
     h1 = driver.find_element(By.TAG_NAME, "h1")
     h1_1 = driver.find_element(By.CSS_SELECTOR, "h1")
@@ -27,7 +33,7 @@ try: # if the code fails, browser will close anyway
 
     a_list = driver.find_elements(By.TAG_NAME, "a")
     a_1 = driver.find_elements(By.CSS_SELECTOR, "a")
-    a_2 = driver.find_elements(By.CSS_SELECTOR, "//a")
+    a_2 = driver.find_elements(By.XPATH, "//a")
     print(len(a_list))
 
     # by class (with dot for CSS SELECTOR)
@@ -63,20 +69,26 @@ try: # if the code fails, browser will close anyway
     home_1 = driver.find_element(By.XPATH, "//*[@href='/home']")
 
     print(home)
-    name_input_2 = driver.find_element(By.CSS_SELECTOR,"input[name='email']")
-    name_input_3 = driver.find_element(By.XPATH,"//*[@placeholder='Email']")
-
+    name_input_2 = driver.find_element(By.CSS_SELECTOR, "input[name='email']")
+    name_input_3 = driver.find_element(By.XPATH, "//*[@placeholder='Email']")
+    # // -- любой уровень вложенности
+    # * --
 
     # by tag AND attribute
     name_input_3 = driver.find_element(By.XPATH, "//input[@name='email']")
 
     # by Name
     name_input_1 = driver.find_element(By.NAME, "email")
+    name_input_4 = driver.find_element(By.XPATH, "//*[text()='Registration']")
+    name_input_5 = driver.find_element(By.XPATH, "//*[contains(text(),'Registration')]")
+
+    # Search with AND / OR
+    name_input_6 = driver.find_element(By.XPATH, "//*[@id='root' and @class='container']")
+
     # by text --- only XPATH
     login_button = driver.find_element(By.XPATH, "//*[text()='Login']")
 
-
-    # Search by part-text --- class="login_login__3EHKB"
+    # ========= Search by part-text --- class="login_login__3EHKB"
     # starts with - [class^='login']
     starts = driver.find_element(By.CSS_SELECTOR, "[class^='login']")
 
@@ -86,10 +98,35 @@ try: # if the code fails, browser will close anyway
     # contains -> *
     contains = driver.find_element(By.CSS_SELECTOR, "[class*='3']")
 
-    input("Press [Enter] to close browser ")
+    # ========= PARENT
+    # CSS div>div>form>input
+    # XPATH //div/div/form/input
+    # go up to parent - //h1/..
+    div_4 = driver.find_element(By.XPATH, "//h1/..")
+    # AXIS - go up to parent - //h1/parent::div   OR  //h1/parent::*
+    div_5 = driver.find_element(By.XPATH, "//h1/parent::div")
+    div_6 = driver.find_element(By.XPATH, "//h1/parent::*")
+    # AXIS - //h1/ancestor::div[@id='root']
+    div_7 = driver.find_element(By.XPATH, "//h1/ancestor::*")
+    div_8 = driver.find_element(By.XPATH, "//h1/ancestor::body")
+    div_9 = driver.find_element(By.XPATH, "//h1/ancestor::div[@id='root']")
+    div_10 = driver.find_element(By.XPATH, "//h1/ancestor-or-self::*")  # нумерация
 
+    ancestors = driver.find_elements(By.XPATH, "//h1/ancestor::*")
+    for a in ancestors:
+        print(a.text)
+    print('=' * 50)
+    for a in ancestors:
+        print(a.tag_name)
+
+    # following-sibling / preceding-sibling -
+    # //h1/following-sibling::*
+    # //h1/following-sibling::a
+    # //a[@href='/login']/preceding-sibling::*  OR  //a[@href='/login']/preceding-sibling::a[1] - один НАД
+
+
+    input("Press [Enter] to close browser ")
 finally:
     driver.quit()
     # .quit() - closes all tabs + browser
     # .close() - closes only the last tab + browser
-

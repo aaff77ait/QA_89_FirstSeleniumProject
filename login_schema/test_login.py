@@ -1,32 +1,32 @@
-class TestLogin:
-
-    def setup_class(cls):
-        # open browser
-        # open site
-
-    def test_login_success(self):
-        # open form login - find element + click
-        # fill email - find element + click ++ clear ++ type-in
-        # fill password - find element + click ++ clear ++ type-in
-        # submit form - find element + click
-
-    def test_login_wrong_email(self):
-        # open form login - find element + click
-        # fill email - find element + click ++ clear ++ type-in
-        # fill password - find element + click ++ clear ++ type-in
-        # submit form - find element + click
-
-    def test_login_wrong_password(self):
-        # open form login - find element + click
-        # fill email - find element + click ++ clear ++ type-in
-        # fill password - find element + click ++ clear ++ type-in
-        # submit form - find element + click
-
-    def test_login_unregistered_user(self):
-        # open form login - find element + click
-        # fill email - find element + click ++ clear ++ type-in
-        # fill password - find element + click ++ clear ++ type-in
-        # submit form - find element + click
-
-    def teardown_class(cls):
-        # close browser
+# class TestLogin:
+#
+#     # def setup_class(cls):
+#     #     # open browser
+#     #     # open site
+#     #
+#     # def test_login_success(self):
+#     #     # open form login - find element + click
+#     #     # fill email - find element + click ++ clear ++ type-in
+#     #     # fill password - find element + click ++ clear ++ type-in
+#     #     # submit form - find element + click
+#     #
+#     # def test_login_wrong_email(self):
+#     #     # open form login - find element + click
+#     #     # fill email - find element + click ++ clear ++ type-in
+#     #     # fill password - find element + click ++ clear ++ type-in
+#     #     # submit form - find element + click
+#     #
+#     # def test_login_wrong_password(self):
+#     #     # open form login - find element + click
+#     #     # fill email - find element + click ++ clear ++ type-in
+#     #     # fill password - find element + click ++ clear ++ type-in
+#     #     # submit form - find element + click
+#     #
+#     # def test_login_unregistered_user(self):
+#     #     # open form login - find element + click
+#     #     # fill email - find element + click ++ clear ++ type-in
+#     #     # fill password - find element + click ++ clear ++ type-in
+#     #     # submit form - find element + click
+#     #
+#     # def teardown_class(cls):
+#     #     # close browser
